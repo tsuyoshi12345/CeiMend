@@ -1,0 +1,21 @@
+{
+  "name": "ceimend",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Solidity ソース → solc AST → 正規化 IR → CFG（+ロール注釈）→ D1 判定 → 移動判定 → 修復済みソース。解析は外部依存ゼロで `node ceimend.ts` として直接動く（Node 22.6+ の型ストリップ）。修復済みソースの書き戻し（src/emit/print.ts）だけが solc-typed-ast を使い、hevm を擬似端末につなぐところ（src/backend/hevm.ts）だけが node-pty を使う。",
+  "bin": {
+    "ceimend": "ceimend.ts"
+  },
+  "engines": {
+    "node": ">=22.6"
+  },
+  "dependencies": {
+    "node-pty": "1.2.0-beta.19",
+    "solc-typed-ast": "^19.0.0"
+  },
+  "scripts": {
+    "postinstall": "node -e \"const fs=require('fs'),p=require('path');const d=p.join('node_modules','node-pty','prebuilds');if(fs.existsSync(d))for(const x of fs.readdirSync(d)){const f=p.join(d,x,'spawn-helper');if(fs.existsSync(f))fs.chmodSync(f,0o755)}\""
+  },
+  "license": "MIT"
+}
